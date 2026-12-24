@@ -50,6 +50,35 @@ python3 ia.py conversar
 
 Na conversa, digite `/limpar` para reiniciar o contexto e `/sair` para encerrar. O kit conserva apenas algumas mensagens recentes em memória e não salva histórico. Ao sair, descarrega o modelo e encerra somente sua instância e seus processos filhos. O terminal ou o sistema operacional ainda podem registrar o que aparece na tela.
 
+## Quanto custa
+
+O guia e o kit são gratuitos, e a IA roda no seu computador: sem assinatura, sem chave e sem cobrança por uso. Você precisa ter uma máquina com memória suficiente (32 GB de RAM recomendados) e internet para baixar cerca de 18 GB. A energia é por sua conta.
+
+- **🧠 IA:** A IA roda na sua máquina, pelo Ollama. Não usa assinatura nem gasta limite de plano. O que ela consome é memória, processamento e energia.
+- **⚙️ Programa, sem IA:** O diagnóstico, o download do modelo, a conferência dos arquivos e o bloqueio de rede no Linux rodam sem gerar resposta de IA.
+
+## O que vem no kit
+
+Este kit serve para conversar, no seu próprio computador, com um modelo de IA modificado para recusar menos, sem mandar suas perguntas para um serviço de IA na internet. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conversa no terminal](ia.py)**: abre um bate-papo em texto com a IA, lembra só as mensagens recentes e não salva o histórico.
+- **[Pergunta única ou por arquivo](ia.py)**: responde uma pergunta digitada ou lê um arquivo de texto de até 12 mil caracteres.
+- **[Diagnóstico e preparação](ia.py)**: mostra a versão do Python, procura o Ollama e, no passo seguinte, baixa o modelo pela internet.
+- **[Verificação com pergunta real](ia.py)**: pede uma soma ao modelo, confere a resposta e guarda um recibo no seu computador.
+- **[Perfil do modelo](perfil.json)**: define o modelo, o tamanho das respostas e a identificação exata que barra uma troca sem aviso.
+- **[Modo sem rede para Linux](sem-rede.sh)**: roda a IA já baixada sem saída para a internet; pede dois programas extras e não isola seus arquivos.
+
+**O que vem junto**
+
+- **[Atalhos para Windows](preparar.cmd)**: abrem a preparação e a conversa com duplo clique, com Python e Ollama já instalados.
+- **[Atalho para Linux e macOS](conversar.sh)**: abre a conversa direto pelo terminal, depois que o modelo já foi baixado.
+- **[Textos de exemplo](exemplos)**: trazem um primeiro pedido pronto e um documento fictício com a resposta certa para você comparar.
+- **[Testes do programa](tests/test_kit.py)**: conferem travas e funcionamento com um modelo simulado, sem medir a qualidade da IA.
+- **[Resultados do teste real](verificacao/STATUS.md)**: mostram o que o modelo respondeu num teste em Linux sem rede e avisam o que não foi testado.
+- **[Contrato do kit](docs/CONTRATO.md)**: explica o que o kit faz, o que não garante e até onde vai a privacidade.
+
 ## Linux: conversa com a rede bloqueada para o processo
 
 Depois de preparar os pesos, instale os dois recursos do sistema, se faltarem:

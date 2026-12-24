@@ -50,6 +50,35 @@ python3 ia.py conversar
 
 During the conversation, type `/limpar` to reset the context and `/sair` to exit. The kit keeps only a few recent messages in memory and does not save a history. When you exit, it unloads the model and stops only its own instance and child processes. The terminal or operating system may still record what appears on screen.
 
+## How much it costs
+
+The guide and the kit are free, and the AI runs on your computer: no subscription, no key, and no usage fees. You need a machine with enough memory (32 GB of RAM recommended) and an internet connection to download about 18 GB. The electricity is on you.
+
+- **🧠 AI:** The AI runs on your machine, through Ollama. It does not use a subscription or eat into any plan limit. What it consumes is memory, processing power, and electricity.
+- **⚙️ Software, no AI:** The diagnostics, the model download, the file check, and the network block on Linux all run without generating any AI response.
+
+## What’s in the kit
+
+This kit helps you chat, on your own computer, with an AI model modified to have fewer refusals, without sending your questions to an AI service on the internet. Here’s what you get:
+
+**The main parts**
+
+- **[Conversation in the terminal](ia.py)**: opens a text chat with the AI, remembers only recent messages, and does not save the history.
+- **[Single question or file](ia.py)**: answers a typed question or reads a text file of up to 12,000 characters.
+- **[Diagnostics and setup](ia.py)**: shows the Python version, looks for Ollama and, in the next step, downloads the model from the internet.
+- **[Check with a real question](ia.py)**: asks the model for a sum, checks the answer, and saves a receipt on your computer.
+- **[Model profile](perfil.json)**: sets the model, the length of the answers, and the exact identifier that blocks a swap made without warning.
+- **[No-network mode for Linux](sem-rede.sh)**: runs the already downloaded AI with no outbound internet access; requires two extra programs and does not isolate your files.
+
+**What comes with it**
+
+- **[Shortcuts for Windows](preparar.cmd)**: open the setup and the conversation with a double click, with Python and Ollama already installed.
+- **[Shortcut for Linux and macOS](conversar.sh)**: opens the conversation straight from the terminal, after the model has been downloaded.
+- **[Sample texts](exemplos)**: include a ready-made first request and a fictional document with the correct answer for you to compare.
+- **[Program tests](tests/test_kit.py)**: check safeguards and operation with a simulated model, without measuring the quality of the AI.
+- **[Real test results](verificacao/STATUS.md)**: show what the model answered in a test on Linux with no network and note what was not tested.
+- **[Kit contract (in Portuguese)](docs/CONTRATO.md)**: explains what the kit does, what it does not guarantee, and how far privacy goes.
+
 ## Linux: block the process's network access
 
 After preparing the weights, install the two system tools if they are missing:
